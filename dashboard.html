@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الفريق الفني - Virex (فيركس)</title>
+  
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <button class="team-login-header" onclick="location.href='index.html'" style="background: rgba(93, 110, 93, 0.08); border-color: rgba(93, 110, 93, 0.2); color: var(--accent-olive);">
+      <i class="fa-solid fa-shop"></i>
+      <span>عرض المتجر</span>
+    </button>
+    <div class="logo-container">
+      <img src="assets/logo.png" alt="شعار فيركس (Virex)" width="45" height="45">
+      <div class="logo-text">لوحة التحكم الفنية</div>
+    </div>
+  </header>
+
+  <main>
+    
+    <!-- 1. LOGIN INTERFACE (Hidden if logged in) -->
+    <div id="login-section" class="login-container">
+      <h2 class="login-title">دخول <span>الفريق الفني</span></h2>
+      
+      <div class="form-group">
+        <label class="form-label" for="login-username">اسم المستخدم</label>
+        <input type="text" id="login-username" class="form-input" placeholder="مثال: ahmed">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="login-password">كلمة المرور</label>
+        <div class="password-wrapper">
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••">
+          <button type="button" class="password-toggle" onclick="togglePasswordVisibility()" aria-label="عرض كلمة المرور">
+            <i class="fa-solid fa-eye" id="password-toggle-icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="login-error" class="form-hint" style="color: #e53e3e; display: none; margin-bottom: 1.5rem; text-align: center;">
+        <i class="fa-solid fa-triangle-exclamation"></i> اسم المستخدم أو كلمة المرور غير صحيحة!
+      </div>
+
+      <button class="btn-primary" onclick="handleLogin()">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        <span>تسجيل الدخول</span>
+      </button>
+    </div>
+
+    <!-- 2. WORKSPACE INTERFACE (Hidden if logged out) -->
+    <div id="workspace-section" class="dashboard-container" style="display: none;">
+      
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        
+        <!-- Employee Profile -->
+        <div class="employee-card">
+          <div class="employee-avatar">
+            <i class="fa-solid fa-user-gear"></i>
+          </div>
+          <div class="employee-name" id="emp-profile-name">المهندس</div>
+          <div class="employee-role" id="emp-profile-username">@engineer</div>
+          
+          <!-- Status Toggler -->
+          <div class="status-toggle-wrapper">
+            <span class="status-label" id="status-toggle-text">متاح لاستقبال الطلبات</span>
+            <label class="switch">
+              <input type="checkbox" id="emp-status-checkbox" onchange="handleStatusToggle()">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigation Tabs -->
+        <nav class="db-tabs">
+          <button class="db-tab-btn active" id="tab-my-orders" onclick="switchDashboardTab('my-orders')">
+            <span>طلباتي الحالية</span>
+            <span class="tab-badge" id="badge-my-orders">0</span>
+          </button>
+          <button class="db-tab-btn" id="tab-pending-orders" onclick="switchDashboardTab('pending-orders')">
+            <span>قائمة العملاء المعلّقين</span>
+            <span class="tab-badge" id="badge-pending-orders">0</span>
+          </button>
+          <button class="db-tab-btn" id="tab-completed-orders" onclick="switchDashboardTab('completed-orders')">
+            <span>الطلبات المكتملة</span>
+            <span class="tab-badge" id="badge-completed-orders">0</span>
+          </button>
+        </nav>
+
+        <!-- Online Status Section -->
+        <div class="team-status-section" style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(245, 238, 223, 0.1);">
+          <h3 style="font-size: 0.95rem; color: var(--accent-gold); margin-bottom: 1rem; margin-top: 0; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-users"></i> فريق العمل</h3>
+          <ul id="team-status-list" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem;">
+            <!-- Dynamic Content populated by JS -->
+            <li style="color: var(--text-muted); font-size: 0.85rem; text-align: center;">جاري التحميل...</li>
+          </ul>
+        </div>
+
+        <!-- Logout Button -->
+        <button class="btn-secondary" onclick="handleLogout()" style="margin-top: 2rem; border-color: rgba(229, 62, 62, 0.3); color: #fc8181;">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>تسجيل الخروج</span>
+        </button>
+
+      </aside>
+
+      <!-- Main Workspace Content -->
+      <section class="dashboard-content">
+
+        <!-- TAB 1: MY ACTIVE ORDERS -->
+        <div id="content-my-orders" class="db-tab-content active">
+          <div class="tab-header">
+            <h2 class="tab-title">طلباتي الحالية</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">الطلبات التي تم تعيينها لك وتعمل عليها حالياً.</p>
+          </div>
+          
+          <div class="orders-list" id="my-orders-list">
+            <!-- Dynamic order cards injected here -->
+          </div>
+        </div>
+
+        <!-- TAB 2: GENERAL PENDING ORDERS -->
+        <div id="content-pending-orders" class="db-tab-content">
+          <div class="tab-header">
+            <h2 class="tab-title">قائمة العملاء المعلّقين</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">جميع الطلبات قيد الانتظار في النظام التي لم يبدأ العمل عليها بعد.</p>
+          </div>
+          
+          <div class="orders-list" id="pending-orders-list">
+            <!-- Dynamic order cards injected here -->
+          </div>
+        </div>
+
+        <!-- TAB 3: COMPLETED ARCHIVE -->
+        <div id="content-completed-orders" class="db-tab-content">
+          <div class="tab-header">
+            <h2 class="tab-title">الطلبات المكتملة</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">سجل بالأعمال والخدمات التي تم تسليمها بنجاح وهي بانتظار الدفع أو مكتملة.</p>
+          </div>
+          
+          <div class="orders-list" id="completed-orders-list">
+            <!-- Dynamic order cards injected here -->
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <div id="delivery-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 550px; text-align: right; padding: 2rem 1.5rem; max-height: 90vh; overflow-y: auto;">
+      <button class="close-modal-btn" onclick="closeDeliveryModal()">&times;</button>
+      
+      <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; text-align: center; color: var(--text-main);">تسليم الخدمة المكتملة</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; text-align: center; line-height: 1.5;">سيتم تغيير حالة الطلب لـ "مكتمل" وسيظهر الملفات والملاحظات للعميل مباشرة.</p>
+      
+      <!-- Selected Order Preview -->
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <div style="background: rgba(93, 110, 93, 0.08); border: 1px dashed rgba(93, 110, 93, 0.4); padding: 0.6rem 1.2rem; border-radius: 50px; display: inline-block; font-size: 0.9rem;">
+          <span style="font-weight: 700; color: var(--text-main); margin-left: 0.5rem;">رقم الطلب:</span>
+          <span id="delivery-order-id-display" style="color: var(--accent-olive); font-weight: 800; letter-spacing: 1px;">ORD-000000</span>
+        </div>
+      </div>
+
+      <div class="form-group" style="text-align: right; margin-bottom: 1rem;">
+        <label class="form-label" for="delivery-note" style="font-size: 0.95rem;">رسالة توضيحية للعمل</label>
+        <textarea id="delivery-note" class="form-textarea" placeholder="مثال: تم الانتهاء من التصميم..." style="min-height: 80px;"></textarea>
+      </div>
+
+      <div class="form-group" style="text-align: right; margin-bottom: 1rem;">
+        <label class="form-label" style="font-size: 0.95rem;">إرفاق ملفات أو صور</label>
+        
+        <!-- Custom Styled File Input / Drop Zone -->
+        <label id="drop-zone" for="delivery-files" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; background: var(--bg-primary); border: 2px dashed rgba(93, 110, 93, 0.3); border-radius: 12px; padding: 2rem 1.5rem; cursor: pointer; color: var(--accent-olive); transition: all 0.3s ease;">
+          <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2.5rem; opacity: 0.8; margin-bottom: 0.5rem;"></i>
+          <span style="font-weight: 700; font-size: 1.1rem; text-align: center;">اسحب وأفلت الملفات والمجلدات هنا</span>
+          <span style="font-size: 0.85rem; opacity: 0.8;">أو اضغط لاختيار الملفات</span>
+        </label>
+        <input type="file" id="delivery-files" multiple onchange="handleFileSelection(event)" style="display: none;">
+
+        <small class="form-hint" style="color: var(--text-muted); margin-top: 0.5rem; display: block; line-height: 1.4; font-size: 0.75rem;">
+          <i class="fa-solid fa-circle-info"></i> يمكنك رفع صور، مستندات، مجلدات كاملة أو أي نوع من الملفات.
+        </small>
+        
+        <!-- Live Thumbnails Preview -->
+        <div id="file-upload-preview" class="file-upload-preview" style="margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+      </div>
+
+      <button class="btn-primary" onclick="submitDelivery()" style="margin-top: 1.5rem; padding: 0.8rem; font-size: 1rem; border-radius: 50px;">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>تأكيد التسليم للعميل</span>
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Virex (فيركس) - نظام الإدارة الفنية والتحكم الداخلي.</p>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999;"></div>
+
+  <!-- Shared Javascript Libraries -->
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

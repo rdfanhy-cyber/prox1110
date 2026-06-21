@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE07D" />
+      <stop offset="100%" stop-color="#D4AF37" />
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F2FE" />
+      <stop offset="100%" stop-color="#4FACFE" />
+    </linearGradient>
+  </defs>
+  <!-- Background circle/globe mesh -->
+  <circle cx="50" cy="50" r="45" fill="none" stroke="url(#tealGrad)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.3" />
+  
+  <!-- Outer glowing hexagon -->
+  <polygon points="50,15 80,32.5 80,67.5 50,85 20,67.5 20,32.5" fill="none" stroke="url(#tealGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Inner geometric A-shape (Afaq) -->
+  <path d="M50 25 L70 65 H58 L50 45 L42 65 H30 Z" fill="url(#goldGrad)" />
+  <circle cx="50" cy="53" r="5" fill="#00F2FE" />
+</svg>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virex (فيركس) - متجر الخدمات الرقمية الفاخرة</title>
+  
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- PWA Manifest & Theme -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#f5eedf">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  
+  <!-- FontAwesome Icons (for decoration) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav class="nav-links" style="position: relative;">
+      <button class="nav-btn active" id="btn-tab-home" onclick="switchMainTab('home')">الرئيسية</button>
+      <button class="nav-btn" id="btn-tab-store" onclick="switchMainTab('store')">الخدمات</button>
+      <button class="nav-btn" id="btn-tab-track" onclick="switchMainTab('track')">تتبع طلبي</button>
+      <div id="nav-indicator" class="nav-indicator"></div>
+    </nav>
+    <div class="logo-container">
+      <img src="assets/logo.png" alt="شعار فيركس (Virex)" width="45" height="45">
+      <div class="logo-text">Virex | فيركس</div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    
+    <!-- SECTION 1: HOME / LANDING PAGE -->
+    <section id="section-home" class="home-section-container fade-in-section">
+      <div class="home-hero-banner">
+        
+        <!-- Right Content: Text & Stats -->
+        <div class="hero-banner-content">
+          <div class="hero-badge anim-badge-flicker" style="display: inline-block; border: 1px solid rgba(var(--accent-olive-rgb), 0.4); padding: 0.6rem 1.8rem; border-radius: 50px; margin-bottom: 1.5rem; font-size: 0.95rem; font-weight: 700; color: var(--accent-olive); background: transparent;">
+            فيركس • حلول رقمية تتجاوز التوقعات
+          </div>
+          <h1 class="hero-title" style="text-align: right; margin-bottom: 1.2rem;">
+            <span class="anim-word">موقعك</span>
+            <span class="anim-word">يبدأ</span>
+            <span class="anim-word">من</span>
+            <span class="anim-word">هنا…</span>
+            <br>
+            <span class="anim-vision" style="font-size: 0.85em; margin-top: 0.3rem;">بتصميم احترافي يترك انطباعًا لا يُنسى</span>
+          </h1>
+          <p class="hero-subtitle anim-paragraph" style="text-align: right; max-width: 100%; margin-bottom: 2.2rem;">
+            نحن شريكك التقني الموثوق لتصميم وتطوير المواقع الفاخرة، وبناء الهويات البصرية الفريدة، وتدريب حلول الذكاء الاصطناعي التي تمنح عملك حضوراً استثنائياً وقوة تنافسية فريدة.
+          </p>
+          <button class="btn-primary home-cta-btn" onclick="switchMainTab('store')" style="width: auto; padding: 1rem 2.5rem; font-size: 1.1rem; margin-top: 1.5rem; display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+            <span>استعراض الخدمات الرقمية</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+        </div>
+
+        <!-- Left Content: Floating Visual Card -->
+        <div class="hero-banner-visual">
+          <div class="hero-visual-card glass-panel">
+            <div class="visual-card-glow"></div>
+            <div class="visual-card-header">
+              <div class="circle-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="visual-card-title">Virex System v2.6</span>
+            </div>
+            <div class="visual-card-body">
+              <div class="stat-row">
+                <span class="stat-label">حالة المتجر:</span>
+                <span id="store-status-display" class="stat-value text-green"><i class="fa-solid fa-circle-check"></i> متصل</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">ساعات العمل:</span>
+                <span class="stat-value text-beige-icon"><i class="fa-solid fa-clock"></i> 9:00 ص - 8:00 م</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">أيام العمل:</span>
+                <span class="stat-value text-gold"><i class="fa-solid fa-calendar-days"></i> 6 أيام (السبت - الخميس)</span>
+              </div>
+              <div class="code-snippet-box">
+                <span class="code-comment">// نبتكر الرؤية الرقمية</span>
+                <span class="code-line"><span class="code-keyword">const</span> virex = <span class="code-keyword">new</span> <span class="code-class">FutureBuilder</span>();</span>
+                <span class="code-line">virex.designLuxuryUI();</span>
+                <span class="code-line">virex.integrateAI();</span>
+              </div>
+              <div class="floating-tech-badges">
+                <span class="tech-badge"><i class="fa-solid fa-code"></i> Web Dev</span>
+                <span class="tech-badge"><i class="fa-solid fa-brain"></i> AI Chatbot</span>
+                <span class="tech-badge"><i class="fa-solid fa-gem"></i> UI/UX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: STORE FRONT -->
+    <section id="section-store" class="fade-in-section" style="display: none;">
+
+      <!-- Services Grid -->
+      <div class="services-grid">
+        
+        <!-- Service 1 -->
+        <div class="service-card glass-panel" onclick="openOrderModal('web_no_domain', 'إنشاء مواقع')">
+          <span class="service-card-badge badge-basic">أساسي</span>
+          <div class="service-icon">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h3 class="service-name">إنشاء مواقع ويب</h3>
+          <p class="service-desc">تصميم وبرمجة مواقع ويب احترافية ومتجاوبة بالكامل.</p>
+          <div class="service-price">150 - 200 <span class="currency-symbol">⃁</span></div>
+          <button class="service-action-btn">اطلب الآن</button>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card glass-panel" onclick="openOrderModal('web_with_domain', 'إنشاء مواقع مع الدومين')">
+          <span class="service-card-badge badge-popular">الأكثر طلباً</span>
+          <div class="service-icon">
+            <i class="fa-solid fa-globe"></i>
+          </div>
+          <h3 class="service-name">موقع ويب مع الدومين</h3>
+          <p class="service-desc">موقع ويب متكامل وشامل مع الاستضافة والدومين الخاص.</p>
+          <div class="service-price">250 - 350 <span class="currency-symbol">⃁</span></div>
+          <button class="service-action-btn">اطلب الآن</button>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card glass-panel" onclick="openOrderModal('branding', 'إنشاء هوية بصرية وشعارات')">
+          <span class="service-card-badge badge-creative">إبداعي</span>
+          <div class="service-icon">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h3 class="service-name">هوية بصرية وشعارات</h3>
+          <p class="service-desc">تصميم الشعارات والهويات البصرية المتكاملة للمشاريع.</p>
+          <div class="service-price">50 - 75 <span class="currency-symbol">⃁</span></div>
+          <button class="service-action-btn">اطلب الآن</button>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card glass-panel" onclick="openOrderModal('ai_website', 'إنشاء مواقع داعمة للذكاء الاصطناعي')">
+          <span class="service-card-badge badge-premium">متميز</span>
+          <div class="service-icon">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3 class="service-name">مواقع بالذكاء الاصطناعي</h3>
+          <p class="service-desc">مواقع ويب متطورة مدمجة بأحدث تقنيات الذكاء الاصطناعي.</p>
+          <div class="service-price">250 - 350 <span class="currency-symbol">⃁</span></div>
+          <button class="service-action-btn">اطلب الآن</button>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card glass-panel" style="opacity: 0.6; pointer-events: none; filter: grayscale(100%); position: relative;">
+          <span class="service-card-badge" style="background-color: #e53e3e; color: white; border: none; font-weight: bold;">قريباً</span>
+          <div class="service-icon">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <h3 class="service-name">بوتات ذكاء اصطناعي</h3>
+          <p class="service-desc">برمجة وتدريب روبوتات محادثة (Chatbots) ذكية ومخصصة.</p>
+          <div class="service-price" style="text-decoration: line-through;">150 - 300 <span class="currency-symbol">⃁</span></div>
+          <button class="service-action-btn" style="background: transparent; color: #e53e3e; border: 1px solid #e53e3e; font-weight: bold;">قريباً جداً</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: TRACK ORDER -->
+    <section id="section-track" class="track-section glass-panel fade-in-section" style="display: none;">
+      <h2 style="font-size: 1.6rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem;">تتبع حالة طلبك</h2>
+      <p style="color: var(--text-muted); text-align: center; font-size: 0.95rem; margin-bottom: 2rem;">أدخل رقم الطلب المرسل إليك للاستعلام عن حالته الحالية ومخرجات العمل.</p>
+      
+      <div class="track-search-box">
+        <input type="text" id="track-order-id-input" class="form-input track-input" placeholder="مثال: ORD-123456" style="text-align: center; letter-spacing: 1px;">
+        <button class="btn-primary track-btn" onclick="checkOrderStatus()">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>استعلام</span>
+        </button>
+      </div>
+
+      <!-- Order Status Results -->
+      <div id="order-status-card" class="order-status-card glass-panel">
+        <div class="status-header">
+          <span class="status-title" id="status-card-id">#ORD-000000</span>
+          <span class="status-badge" id="status-card-badge">قيد الانتظار</span>
+        </div>
+
+        <div class="order-details-list">
+          <div class="order-details-item">
+            <span class="order-details-label">اسم العميل:</span>
+            <span class="order-details-value" id="status-card-name">-</span>
+          </div>
+          <div class="order-details-item">
+            <span class="order-details-label">الخدمة المطلوبة:</span>
+            <span class="order-details-value" id="status-card-service">-</span>
+          </div>
+          <div class="order-details-item">
+            <span class="order-details-label">تاريخ الطلب:</span>
+            <span class="order-details-value" id="status-card-date">-</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">تفاصيل طلبك:</span>
+          <div class="order-desc-box" id="status-card-desc">-</div>
+        </div>
+
+        <!-- Delivery Block (Only visible when completed) -->
+        <div id="delivery-result-container" class="delivery-result-box" style="display: none;">
+          <div class="delivery-title" id="delivery-title-completed" style="color: var(--accent-olive); display: flex; align-items: center; gap: 0.5rem; font-weight: 700; margin-bottom: 0.8rem;">
+            <i class="fa-solid fa-square-check"></i>
+            <span>تم تسليم العمل والموافقة عليه!</span>
+          </div>
+          <div class="delivery-note" id="delivery-card-note" style="margin-bottom: 1.2rem; line-height: 1.6;">-</div>
+          
+          <!-- Files Section (Always visible once completed) -->
+          <div id="delivery-files-section">
+            <div class="form-label" id="delivery-files-label" style="font-weight: 700; margin-bottom: 0.5rem;">الملفات والمرفقات الجاهزة للتحميل:</div>
+            <div class="attachment-list" id="delivery-card-files"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- No order found warning -->
+      <div id="track-error-message" style="display: none; text-align: center; color: #e53e3e; margin-top: 1.5rem; font-weight: 600;">
+        <i class="fa-solid fa-triangle-exclamation"></i> رقم الطلب غير صحيح
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Service Order Modal (Split Screen Design) -->
+  <div id="order-modal" class="modal-overlay">
+    <div class="split-modal-container">
+      
+      <!-- Right Side: Green Info Panel (matching the image) -->
+      <div class="modal-info-panel">
+        <div class="info-content">
+          <h2 class="info-title">تحويل أفكارك إلى واقع ملموس</h2>
+          <p class="info-desc">نحن نجمع بين الإبداع البشري وقوة الذكاء الاصطناعي لتقديم أفضل الخدمات التقنية لعملك.</p>
+        </div>
+      </div>
+
+      <!-- Left Side: Cream Form Panel (matching the image) -->
+      <div class="modal-form-panel">
+        <button class="close-modal-btn" onclick="closeOrderModal()">&times;</button>
+        
+        <!-- STEP 1: Animated Welcome Message -->
+        <div id="order-step-1" class="step-container">
+          <h2 class="welcome-title" id="welcome-service-title">مرحباً بك في خدمة إنشاء المواقع</h2>
+          <p class="welcome-subtitle">يسعدنا جداً العمل على مشروعك الخاص</p>
+        </div>
+
+        <!-- STEP 2: Customer Contact Info (matching the image inputs) -->
+        <div id="order-step-2" class="step-container">
+          <h2 class="form-step-title">ادخل بيانات التواصل</h2>
+          <p class="form-step-subtitle">أدخل بياناتك للوصول إلى قائمة الخدمات</p>
+          
+          <div class="form-group">
+            <label class="form-label" for="customer-name">الاسم الكريم *</label>
+            <input type="text" id="customer-name" class="form-input" placeholder="عبدالله محمد">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customer-phone">رقم الهاتف *</label>
+            <input type="tel" id="customer-phone" class="form-input" placeholder="+966 50 000 0000" style="direction: ltr; text-align: right;">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customer-email">البريد الإلكتروني *</label>
+            <input type="email" id="customer-email" class="form-input" placeholder="name@company.com" style="direction: ltr; text-align: right;">
+          </div>
+
+          <div id="step-2-error" class="form-hint" style="color: #e53e3e; display: none; margin-bottom: 1rem; text-align: right;">
+            <i class="fa-solid fa-triangle-exclamation"></i> يرجى ملء جميع الحقول المطلوبة بشكل صحيح للمتابعة!
+          </div>
+
+          <button class="btn-primary" onclick="proceedToStep3()">
+            <span>امتياز</span>
+          </button>
+        </div>
+
+        <!-- STEP 3: Service Description -->
+        <div id="order-step-3" class="step-container">
+          <h2 class="form-step-title">ادخل تفاصيل التطبيق</h2>
+          
+          <div class="form-group">
+            <textarea id="service-description" class="form-textarea"></textarea>
+          </div>
+
+          <div class="form-info-note">
+            <i class="fa-solid fa-circle-info" style="color: var(--accent-olive);"></i>
+            <span>سوف يتواصل معك أحد ممثلي الشركة في أقرب وقت لتأكيد التفاصيل.</span>
+          </div>
+
+          <button class="btn-primary" id="btn-submit-order" onclick="submitOrder()" style="margin-top: 1.5rem;">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>إرسال الطلب</span>
+          </button>
+        </div>
+
+        <!-- STEP 4: Success confirmation -->
+        <div id="order-step-4" class="step-container">
+          <div class="success-icon">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h2 class="form-step-title">تم إرسال طلبك بنجاح!</h2>
+          <p class="form-step-subtitle">تم تسجيل طلبك وتعيينه للمهندس المختص لمراجعته والبدء بالعمل.</p>
+          
+          <div class="order-number-badge" id="success-order-id">ORD-123456</div>
+          
+          <div style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; width: 100%;">
+            <button class="btn-primary" onclick="goToTrackingFromSuccess()">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>تتبع الطلب الآن</span>
+            </button>
+            <button class="btn-secondary" onclick="closeOrderModal()">إغلاق</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Virex (فيركس) للخدمات والحلول المبتكرة. جميع الحقوق محفوظة.</p>
+    <button class="footer-team-btn" onclick="location.href='dashboard.html'">دخول الموظفين واللوحة الفنية</button>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999;"></div>
+
+  <!-- Shared Javascript Libraries -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('تم تسجيل الـ Service Worker بنجاح!', reg.scope))
+          .catch(err => console.log('فشل تسجيل الـ Service Worker:', err));
+      });
+    }
+  </script>
+</body>
+</html>

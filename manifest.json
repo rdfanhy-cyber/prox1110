@@ -1,0 +1,20 @@
+{
+  "name": "Virex (فيركس) - متجر الخدمات الرقمية",
+  "short_name": "Virex",
+  "description": "متجر لطلب الخدمات الرقمية وتصميم المواقع وبوتات الذكاء الاصطناعي",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B0F19",
+  "theme_color": "#0B0F19",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./assets/logo.png",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
